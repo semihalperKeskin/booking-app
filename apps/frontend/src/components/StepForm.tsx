@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BookingForm from "./BookingForm";
 import { DatePicker } from "./DatePicker";
 import AvailableTime from "./AvailableTime";
@@ -18,6 +18,17 @@ function StepForm() {
   const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
 
   const steps = ["Select Date", "Select Time", "Your Details", "Summary"];
+
+  useEffect(() => {
+    const fetchAvailableSlots = async () => {
+      const data = await apiFetch("/form/date", {
+        method: "POST",
+        body: JSON.stringify({ date: date!.toISOString().split("T")[0] }),
+      });
+      setAvailableSlots(Array.isArray(data) ? data : []);
+    };
+    fetchAvailableSlots();
+  }, [date]);
 
   const renderStepContent = () => {
     switch (step) {
