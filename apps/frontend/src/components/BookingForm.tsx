@@ -62,9 +62,13 @@ export default function BookingForm({
         </label>
         <input
           type="tel"
-          placeholder="05341231212"
+          placeholder="5341231212"
           className={inputStyle}
-          {...register("phoneNumber", { required: true, pattern: /^[0-9]+$/ })}
+          {...register("phoneNumber", {
+            required: true,
+            pattern: /^\+?\d{10,15}$/,
+          })}
+          maxLength={10}
         />
         {errors.phoneNumber && (
           <span className="text-red-500 text-sm">

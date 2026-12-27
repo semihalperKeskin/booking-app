@@ -10,6 +10,9 @@ import { BookingFormInputs, TimeSlot } from "@/types/booking";
 import { timeSlots } from "@/lib/timeSlots";
 import Confirmation from "./Confirmation";
 
+const toDay = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
 function StepForm() {
   const [step, setStep] = useState(0);
   const [date, setDate] = useState<Date>();
@@ -23,7 +26,7 @@ function StepForm() {
     const fetchAvailableSlots = async () => {
       const data = await apiFetch("/form/date", {
         method: "POST",
-        body: JSON.stringify({ date: date!.toISOString().split("T")[0] }),
+        body: JSON.stringify({ date: toDay(date!) }),
       });
       setAvailableSlots(Array.isArray(data) ? data : []);
     };
@@ -89,7 +92,7 @@ function StepForm() {
           lastName: formData.lastName,
           phoneNumber: formData.phoneNumber,
         },
-        date: date.toISOString().split("T")[0],
+        date: toDay(date),
         startTime: timeSlots[selectedSlot].startTime,
         endTime: timeSlots[selectedSlot].endTime,
       }),
